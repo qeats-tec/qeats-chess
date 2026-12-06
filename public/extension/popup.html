@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HamlePusula</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="hp-shell">
+      <header class="hp-header">
+        <div>
+          <h1 class="hp-brand">HamlePusula</h1>
+          <p id="hp-meta" class="hp-meta">Tahta taranıyor...</p>
+        </div>
+        <button id="btn-rescan" class="hp-btn-secondary" type="button">Tahtayı Tara</button>
+      </header>
+
+      <section class="hp-eval-section">
+        <div class="hp-eval-row">
+          <span id="hp-eval-score" class="hp-eval-score">0.00</span>
+          <span id="hp-eval-depth" class="hp-eval-depth">Stockfish 19 Tam Güç · Derinlik 0</span>
+        </div>
+        <div class="hp-eval-bar-track">
+          <div id="hp-eval-bar-fill" class="hp-eval-bar-fill" style="width: 50%"></div>
+        </div>
+      </section>
+
+      <section id="hp-best-card" class="hp-best-card">
+        <div class="hp-best-kicker">Önerilen En İyi Hamle</div>
+        <div class="hp-best-main">
+          <span id="hp-best-san" class="hp-best-san">—</span>
+          <span id="hp-best-coords" class="hp-best-coords">Tahta bekleniyor</span>
+        </div>
+        <div id="hp-best-pv" class="hp-best-pv">Chess.com veya Lichess tahtasını açın.</div>
+      </section>
+
+      <section class="hp-alt-section">
+        <div class="hp-section-head">
+          <h2>Alternatif Hamleler</h2>
+          <span id="hp-alt-hint" class="hp-alt-hint">Üzerine gelerek tahtada önizle</span>
+        </div>
+        <div id="hp-alt-list" class="hp-alt-list"></div>
+      </section>
+
+      <section class="hp-controls">
+        <div class="hp-control-row">
+          <label for="sel-flavor">Motor</label>
+          <select id="sel-flavor">
+            <option value="full" selected>Tam Güç (~3700 Elo)</option>
+            <option value="lite">Hızlı Lite</option>
+          </select>
+        </div>
+        <div class="hp-control-row">
+          <label for="sel-mode">Hız / Düşünce Modu</label>
+          <select id="sel-mode">
+            <option value="fast">Hız Modu (1 sn)</option>
+            <option value="balanced" selected>Dengeli Mod (2.5 sn)</option>
+            <option value="think">Düşünce Modu (5 sn)</option>
+            <option value="grandmaster">Büyükusta Modu (8 sn)</option>
+          </select>
+        </div>
+        <div class="hp-control-row">
+          <label for="sel-multipv">Alternatif</label>
+          <select id="sel-multipv">
+            <option value="1">1 (Saf En İyi)</option>
+            <option value="3" selected>3 Varyant</option>
+            <option value="4">4 Varyant</option>
+            <option value="5">5 Varyant</option>
+          </select>
+        </div>
+        <div class="hp-control-row">
+          <label for="sel-turn">Sıra</label>
+          <select id="sel-turn">
+            <option value="auto">Otomatik</option>
+            <option value="w">Beyaz</option>
+            <option value="b">Siyah</option>
+          </select>
+        </div>
+        <div class="hp-control-toggle hp-control-toggle-2">
+          <label class="hp-check">
+            <input type="checkbox" id="chk-arrows" checked />
+            <span>Tahta Okları</span>
+          </label>
+          <label class="hp-check">
+            <input type="checkbox" id="chk-alt-arrows" checked />
+            <span>Alternatif Okları</span>
+          </label>
+        </div>
+      </section>
+    </div>
+
+    <script src="chess-lite.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
